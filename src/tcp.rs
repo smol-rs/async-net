@@ -438,6 +438,13 @@ impl TcpStream {
     /// This method will cause all pending and future I/O in the given directions to return
     /// immediately with an appropriate value (see the documentation of [`Shutdown`]).
     ///
+    /// Closing the stream with [`AsyncWrite::poll_close`] also shuts down its write half,
+    /// just as calling `shutdown(Shutdown::Write)` does. The read half remains available.
+    ///
+    /// Repeated calls to `shutdown`, including via `poll_close`, are forwarded to
+    /// [`std::net::TcpStream::shutdown()`] and may return different results on different
+    /// operating systems.
+    ///
     /// [`Shutdown`]: https://doc.rust-lang.org/std/net/enum.Shutdown.html
     ///
     /// # Examples
